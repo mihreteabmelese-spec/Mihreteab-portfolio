@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "en_US" },
       {
         property: "og:image",
-        content: "/og-preview.jpg",
+        content: "/mm-preview.jpg",
       },
       // Twitter Card Metadata
       { name: "twitter:card", content: "summary_large_image" },
@@ -123,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         name: "twitter:image",
-        content: "/og-preview.jpg",
+        content: "/mm-preview.jpg",
       },
       { name: "twitter:creator", content: "@Mihreteabmelese" },
     ],
@@ -174,7 +174,7 @@ function RootShell({ children }: { children: ReactNode }) {
     name: "Mihreteab Melese",
     url: "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/",
     image:
-      "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/og-preview.jpg",
+      "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/mm-preview.jpg",
     jobTitle: "Full-Stack Web Developer & Product Designer",
     sameAs: [
       "https://github.com/",
