@@ -59,7 +59,7 @@ export function PortfolioPDF() {
                 className="group relative inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-secondary/80 backdrop-blur-sm px-6 py-4 text-base font-semibold transition-all hover:bg-white hover:text-black hover:scale-[1.02]"
               >
                 <Download className="h-5 w-5 transition-transform group-hover:-translate-y-0.5" />{" "}
-                Download PDF
+                Download Portfolio PDF
               </a>
             </div>
           </motion.div>
