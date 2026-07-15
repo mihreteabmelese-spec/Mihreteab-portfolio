@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Building premium websites, modern digital products, and high-performance web experiences with React, TypeScript, Tailwind CSS, and Cloudflare.",
+          "Crafting premium, high-performance websites with modern UI/UX, responsive development, and seamless user experiences.",
       },
       { name: "author", content: "Mihreteab Melese" },
       { name: "theme-color", content: "#0a0a0a" },
@@ -98,17 +98,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Building premium websites, modern digital products, and high-performance web experiences with React, TypeScript, Tailwind CSS, and Cloudflare.",
+          "Crafting premium, high-performance websites with modern UI/UX, responsive development, and seamless user experiences.",
       },
       { property: "og:type", content: "website" },
       {
         property: "og:url",
-        content: "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/",
+        content: "https://YOUR-DOMAIN-HERE",
       },
       { property: "og:locale", content: "en_US" },
       {
         property: "og:image",
-        content: "/mm-preview.jpg",
+        content: "https://YOUR-DOMAIN-HERE/mm-preview.jpg",
       },
       // Twitter Card Metadata
       { name: "twitter:card", content: "summary_large_image" },
@@ -119,11 +119,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Building premium websites, modern digital products, and high-performance web experiences with React, TypeScript, Tailwind CSS, and Cloudflare.",
+          "Crafting premium, high-performance websites with modern UI/UX, responsive development, and seamless user experiences.",
       },
       {
         name: "twitter:image",
-        content: "/mm-preview.jpg",
+        content: "https://YOUR-DOMAIN-HERE/mm-preview.jpg",
       },
       { name: "twitter:creator", content: "@Mihreteabmelese" },
     ],
@@ -140,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "canonical",
-        href: "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/",
+        href: "https://YOUR-DOMAIN-HERE",
       },
       {
         rel: "icon",
@@ -172,9 +172,8 @@ function RootShell({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Mihreteab Melese",
-    url: "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/",
-    image:
-      "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/mm-preview.jpg",
+    url: "https://YOUR-DOMAIN-HERE",
+    image: "https://YOUR-DOMAIN-HERE/mm-preview.jpg",
     jobTitle: "Full-Stack Web Developer & Product Designer",
     sameAs: [
       "https://github.com/",
@@ -198,7 +197,7 @@ function RootShell({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Mihreteab Melese Portfolio",
-    url: "https://ais-pre-5gr6hf4e4iko7s42mjuuey-184939359158.europe-west2.run.app/",
+    url: "https://YOUR-DOMAIN-HERE",
     description:
       "Building premium websites, modern digital products, and high-performance web experiences with React, TypeScript, Tailwind CSS, and Cloudflare.",
   };
