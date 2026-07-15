@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform, useScroll } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useScroll } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -143,11 +143,83 @@ const services = [
   },
 ];
 
+const navigationItems = [
+  { label: "Home", href: "#" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
 function Nav() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#");
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      if (window.scrollY < 120) {
+        setActiveSection("#");
+        return;
+      }
+
+      let currentActive = "#";
+      let smallestDistance = Number.POSITIVE_INFINITY;
+
+      navigationItems.slice(1).forEach((item) => {
+        const sectionId = item.href.replace("#", "");
+        const section = document.getElementById(sectionId);
+
+        if (!section) return;
+
+        const rect = section.getBoundingClientRect();
+        const distance = Math.abs(rect.top - 140);
+
+        if (rect.top <= 180 && rect.bottom >= 120 && distance < smallestDistance) {
+          smallestDistance = distance;
+          currentActive = item.href;
+        }
+      });
+
+      setActiveSection(currentActive);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
   return (
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(1200px,calc(100%-2rem))]">
       <div
-        className="flex items-center justify-between gap-6 h-16 pl-4 pr-2 py-2 rounded-full border border-white/10 backdrop-blur-xl backdrop-saturate-150"
+        className="flex h-16 items-center justify-between gap-6 rounded-full border border-white/10 py-2 pl-4 pr-2 backdrop-blur-xl backdrop-saturate-150"
         style={{
           background:
             "linear-gradient(135deg, rgba(40,40,48,0.72) 0%, rgba(20,20,24,0.78) 55%, rgba(12,12,14,0.82) 100%)",
@@ -157,56 +229,156 @@ function Nav() {
       >
         <a
           href="#"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white text-[13px] font-semibold tracking-wide bg-gradient-to-br from-neutral-700 to-neutral-900"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-neutral-700 to-neutral-900 text-[13px] font-semibold tracking-wide text-white"
         >
           MM
         </a>
-        <nav className="hidden md:flex items-center gap-1 text-[15px]">
-          <a
-            href="#"
-            className="px-3.5 py-2 rounded-full text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-          >
-            Home
-          </a>
-          <a
-            href="#services"
-            className="px-3.5 py-2 rounded-full text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-          >
-            Services
-          </a>
-          <a
-            href="#work"
-            className="px-3.5 py-2 rounded-full text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-          >
-            Work
-          </a>
-          <a
-            href="#process"
-            className="px-3.5 py-2 rounded-full text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-          >
-            Process
-          </a>
-          <a
-            href="#about"
-            className="px-3.5 py-2 rounded-full text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-          >
-            About
-          </a>
-          <a
-            href="#contact"
-            className="px-3.5 py-2 rounded-full text-white/75 hover:text-white hover:bg-white/5 transition-colors"
-          >
-            Contact
-          </a>
+
+        <nav className="hidden items-center gap-1 text-[15px] lg:flex">
+          {navigationItems.map((item) => {
+            const isActive = activeSection === item.href;
+
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`rounded-full px-3.5 py-2 transition-colors ${
+                  isActive
+                    ? "bg-white/10 text-white"
+                    : "text-white/75 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
+
         <a
           href="#contact"
-          className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-neutral-950 text-[15px] font-medium border border-white/60 hover:-translate-y-px transition-transform"
+          className="hidden h-10 items-center gap-2 rounded-full border border-white/60 bg-white px-4 text-[15px] font-medium text-neutral-950 transition-transform hover:-translate-y-px lg:inline-flex"
         >
           Start Your Project
           <ArrowRight className="h-3.5 w-3.5" />
         </a>
+
+        <motion.button
+          type="button"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_20px_40px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all lg:hidden"
+          whileHover={{ scale: 1.04, boxShadow: "0 0 30px rgba(74, 222, 128, 0.18)" }}
+          whileTap={{ scale: 0.94 }}
+        >
+          <span className="sr-only">Toggle navigation</span>
+          <div className="relative flex h-5 w-5 flex-col items-center justify-center">
+            <motion.span
+              className="absolute h-[2px] w-4 rounded-full bg-white"
+              animate={{ rotate: isMenuOpen ? 45 : 0, y: isMenuOpen ? 0 : -5 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            />
+            <motion.span
+              className="h-[2px] w-4 rounded-full bg-white"
+              animate={{ opacity: isMenuOpen ? 0 : 1, x: isMenuOpen ? 8 : 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            />
+            <motion.span
+              className="absolute h-[2px] w-4 rounded-full bg-white"
+              animate={{ rotate: isMenuOpen ? -45 : 0, y: isMenuOpen ? 0 : 5 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            />
+          </div>
+        </motion.button>
       </div>
+
+      <AnimatePresence>
+        {isMenuOpen ? (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close navigation overlay"
+              className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsMenuOpen(false)}
+            />
+            <motion.aside
+              id="mobile-navigation"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={{ x: "100%", opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: "100%", opacity: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 26, mass: 0.9 }}
+              className="fixed right-0 top-0 z-[70] flex h-screen w-[84vw] max-w-[360px] flex-col justify-between overflow-hidden border-l border-white/10 bg-[rgba(10,10,12,0.82)] p-5 pb-6 shadow-[0_0_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-400/80">
+                      Navigation
+                    </p>
+                    <p className="mt-1 text-sm text-white/70">Explore the site</p>
+                  </div>
+                  <motion.button
+                    type="button"
+                    aria-label="Close navigation menu"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-xl text-white/80 transition-colors hover:bg-white/10"
+                    whileTap={{ scale: 0.94 }}
+                  >
+                    ×
+                  </motion.button>
+                </div>
+
+                <nav className="mt-8 flex flex-col gap-2">
+                  {navigationItems.map((item, index) => {
+                    const isActive = activeSection === item.href;
+
+                    return (
+                      <motion.a
+                        key={item.label}
+                        href={item.href}
+                        initial={{ opacity: 0, x: 20, scale: 0.96 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        transition={{ delay: 0.04 * index, type: "spring", stiffness: 240, damping: 24 }}
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`flex min-h-[44px] items-center justify-between rounded-2xl border px-4 py-3 text-base font-medium transition-all ${
+                          isActive
+                            ? "border-emerald-400/30 bg-emerald-500/10 text-white shadow-[0_0_30px_rgba(74,222,128,0.12)]"
+                            : "border-white/10 bg-white/5 text-white/75 hover:border-white/20 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span className="text-xs text-white/45">{index + 1}</span>
+                      </motion.a>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              <motion.a
+                href="https://horizonweb.horizonweb.workers.dev/#start-project"
+                onClick={() => setIsMenuOpen(false)}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.16, type: "spring", stiffness: 220, damping: 24 }}
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 shadow-[0_0_30px_rgba(74,222,128,0.14)] backdrop-blur-sm"
+              >
+                <Sparkles className="h-4 w-4" />
+                Start Your Project
+              </motion.a>
+            </motion.aside>
+          </>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }
